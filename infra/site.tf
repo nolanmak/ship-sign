@@ -12,7 +12,7 @@ resource "aws_cloudwatch_log_group" "site" {
 resource "aws_lambda_function" "site" {
   function_name    = local.config.name
   role             = aws_iam_role.site.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs26.x"
   architectures    = ["arm64"]
   handler          = "index.handler"
   filename         = data.archive_file.code.output_path
