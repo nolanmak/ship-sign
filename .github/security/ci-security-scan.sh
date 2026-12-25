@@ -37,7 +37,7 @@ scan_gitleaks() {
     return "$BROKEN"
   fi
   # HEAD's history, not every branch: one branch's fixture must not fail every
-  # other PR (Foss-app#1491). --redact keeps the secret itself out of the log.
+  # other PR. --redact keeps the secret itself out of the log.
   gitleaks git --redact -v --no-banner --log-opts=HEAD --exit-code=99 .
   case $? in
     0) return "$CLEAN" ;;
