@@ -1,4 +1,4 @@
-# From github-ci-security (private): the Ship Systems ci-runner security checks,
+# From github-ci-security (private): shared security checks,
 # on GitHub-hosted runners. Edit the copy in that repo and re-run apply.sh rather
 # than editing this file in place, so every repo stays on the same policy.
 #
@@ -20,7 +20,7 @@ on:
     - cron: "23 13 * * 1"
   workflow_dispatch:
 # A new push to a PR cancels that PR's older run; a push to main, a schedule or
-# a manual run never cancels anything (Jarvis's reviewed policy, kept verbatim
+# a manual run never cancels anything (a reviewed policy, kept verbatim
 # so its ci-contract check accepts this file).
 concurrency:
   group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}"
