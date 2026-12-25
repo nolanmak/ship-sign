@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document from {{company}}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>{{company}}</span>
+  </div>
+  <button id="download" class="quiet" hidden>Download PDF</button>
+</header>
+<main>
+  <noscript>Please turn on JavaScript to view this document.</noscript>
+
+  <form id="email-step" class="card" hidden novalidate>
+    <h1>View your document</h1>
+    <p>Enter the email address we sent this link to. We'll email you a 6-digit code.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+    <p class="error" role="alert"></p>
+    <button>Send code</button>
+  </form>
+
+  <form id="code-step" class="card" hidden novalidate>
+    <h1>Enter your code</h1>
+    <p>We emailed a 6-digit code to <strong id="sent-to"></strong>. It can take a minute to arrive.</p>
+    <label for="code">6-digit code</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required>
+    <p class="error" role="alert"></p>
+    <button>View document</button>
+    <p class="links"><button type="button" class="link" id="resend">Send a new code</button><button type="button" class="link" id="change">Use a different email</button></p>
+  </form>
+
+  <section id="closed-step" class="card" hidden><h1>Document unavailable</h1><p id="closed-text"></p></section>
+
+  <section id="doc-step" hidden>
+    <h1 id="title"></h1>
+    <div id="done" class="banner" role="status" tabindex="-1" hidden></div>
+    <div id="pages" aria-label="Document pages"><p class="loading">Loading…</p></div>
+    <form id="sign" class="card" hidden novalidate>
+      <h2 id="sign-heading">Sign this document</h2>
+      <label for="name">Your full name</label>
+      <input id="name" autocomplete="name" maxlength="80" required>
+      <label for="job" id="job-label">Your title</label>
+      <input id="job" autocomplete="organization-title" maxlength="80" required>
+      <div class="preview"><span>Your signature</span><div id="preview" aria-hidden="true"></div></div>
+      <label class="agree"><input id="agree" type="checkbox" required><span id="consent"></span></label>
+      <p class="error" role="alert"></p>
+      <button id="sign-button">Sign</button>
+    </form>
+  </section>
+</main>
+<div id="bar" hidden><button id="jump">Go to signature</button></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
