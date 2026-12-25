@@ -1,0 +1,12 @@
+{
+  "company": "Example Studio",
+  "host": "sign.example.com",
+  "mailDomain": "example.com",
+  "from": "sign@example.com",
+  "owners": ["you@example.com"],
+  "timezone": "America/New_York",
+  "awsAccountId": "123456789012",
+  "region": "us-east-1",
+  "name": "shipusign",
+  "bucket": "example-studio-shipusign-docs"
+}
